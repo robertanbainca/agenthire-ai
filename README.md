@@ -212,16 +212,16 @@ The goal was to build a realistic AI-inspired application capable of helping use
 
 ---
 
-## Author
+## Collaborazione
 
-**Roberta Bianca**
+AgentHire AI è un progetto portfolio sviluppato congiuntamente da **Roberta Bianca** e **Danilo Fucili**.
 
-Travel Designer • Content Creator • Future Frontend Developer
+Abbiamo collaborato alla progettazione dell’esperienza utente, allo sviluppo delle funzionalità Angular, ai test, alla correzione dei bug e alla pubblicazione dell’applicazione.
 
-Rome, Italy
+### Autori
 
-LinkedIn: (aggiungeremo il link)
-GitHub: (aggiungeremo il link)
+- [Roberta N. Bianca](https://github.com/robertanbianca)
+- [Danilo Fucili](https://github.com/fucilidanilo-rgb)
 
 ---
 
