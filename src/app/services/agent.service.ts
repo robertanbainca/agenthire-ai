@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
 import { JobApplication } from '../models/job-application.model';
 import { AnalysisResult, AnalysisGrade } from '../models/analysis-result.model';
 import { AgentInsight } from '../models/agent.model';
@@ -11,6 +12,11 @@ import {
   getCategoryLabel,
   getAllCategorySkillNames,
 } from '../utils/career-categories';
+import {
+  JobAnalysisApiPayload,
+  JobAnalysisApiRecord,
+  JobAnalysisApiService,
+} from './job-analysis-api.service';
 
 // ─── localStorage keys ───────────────────────────────────────────────────────
 const LS_ANALYSIS_KEY = 'ah_analysis_history';
@@ -330,6 +336,8 @@ export class AgentService {
   private latestResult: AnalysisResult | null = null;
   private latestCoachResult: CareerCoachResult | null = null;
 
+  constructor(private jobAnalysisApi: JobAnalysisApiService) {}
+
   // ─── ANALISI CANDIDATURA ─────────────────────────────────────────────────
 
   async simulateAnalysis(application: JobApplication): Promise<AnalysisResult> {
@@ -371,6 +379,8 @@ export class AgentService {
     };
 
     this.latestResult = result;
+    const backendRecord = await this.saveAnalysisToBackend(result);
+    if (backendRecord) result.backendId = backendRecord.id;
     this.saveToLocalStorage(LS_ANALYSIS_KEY, result);
     return result;
   }
@@ -570,6 +580,31 @@ Cordiali saluti`;
       return JSON.parse(localStorage.getItem(key) || '[]') as T[];
     } catch {
       return [];
+    }
+  }
+
+  private async saveAnalysisToBackend(
+    result: AnalysisResult,
+  ): Promise<JobAnalysisApiRecord | null> {
+    const payload: JobAnalysisApiPayload = {
+      role: result.application.role,
+      sector: result.detectedCategory,
+      score: result.matchScore,
+      requiredSkills: result.requiredSkills.join(', '),
+      detectedSkills: result.detectedSkills.join(', '),
+      missingSkills: result.missingSkills.join(', '),
+      coverLetter: result.coverLetter,
+      reportData: JSON.stringify(result),
+    };
+
+    try {
+      return await firstValueFrom(this.jobAnalysisApi.create(payload));
+    } catch (error) {
+      console.warn(
+        'Backend non raggiungibile: il report resta salvato in localStorage.',
+        error,
+      );
+      return null;
     }
   }
 

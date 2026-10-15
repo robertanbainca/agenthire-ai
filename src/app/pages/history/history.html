@@ -58,14 +58,14 @@
           <span class="history-card__date">{{ item.analyzedAt | date:'dd/MM/yy · HH:mm' }}</span>
           <button
             class="history-card__delete"
-            (click)="deleteAnalysis(item.id, $event)"
+            (click)="deleteAnalysis(item, $event)"
             title="Elimina"
             type="button"
           >✕</button>
         </div>
 
         <!-- Titolo -->
-        <h3 class="history-card__title">{{ item.application?.role || '—' }}</h3>
+        <h3 class="history-card__title">{{ item.application.role || '—' }}</h3>
 
         <!-- Settore -->
         <div class="history-card__meta">
@@ -94,9 +94,10 @@
             [style.borderColor]="gradeColor(item.grade)"
           >{{ gradeLabel(item.grade) }}</span>
           <span class="history-card__stat">
-            {{ item.detectedSkills?.length ?? 0 }} skill · {{ item.missingSkills?.length ?? 0 }} lacune
+            {{ item.detectedSkills.length }} skill · {{ item.missingSkills.length }} lacune
           </span>
           <button
+            *ngIf="!item.backendOnly"
             class="history-card__reopen"
             (click)="reopenAnalysis(item)"
             type="button"
@@ -145,7 +146,7 @@
         </div>
 
         <!-- Titolo -->
-        <h3 class="history-card__title">{{ item.input?.goal || '—' }}</h3>
+        <h3 class="history-card__title">{{ item.input.goal || '—' }}</h3>
 
         <!-- Transizione o settore -->
         <div class="history-card__transition" *ngIf="isTransition(item)">
@@ -160,10 +161,10 @@
         <!-- Footer -->
         <div class="history-card__footer">
           <span class="history-card__stat history-card__stat--green">
-            {{ item.transferableSkills?.length ?? 0 }} trasferibili
+            {{ item.transferableSkills.length }} trasferibili
           </span>
           <span class="history-card__stat history-card__stat--orange">
-            {{ item.missingSkills?.length ?? 0 }} da acquisire
+            {{ item.missingSkills.length }} da acquisire
           </span>
           <button
             class="history-card__reopen history-card__reopen--coach"

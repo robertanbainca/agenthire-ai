@@ -6,6 +6,7 @@ export type AnalysisGrade = 'Excellent' | 'Good' | 'Fair' | 'Poor';
 
 export interface AnalysisResult {
   id: string;
+  backendId?: number;
   application: JobApplication;
   matchScore: number;
   grade: AnalysisGrade;
