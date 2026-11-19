@@ -1,0 +1,48 @@
+<main class="auth-page">
+  <section class="auth-card" aria-labelledby="login-title">
+    <a routerLink="/home" class="auth-card__brand">✦ AgentHire AI</a>
+    <span class="auth-card__eyebrow">Bentornata</span>
+    <h1 id="login-title">Accedi al tuo spazio</h1>
+    <p class="auth-card__intro">Ritrova le tue analisi e continua a preparare candidature più efficaci.</p>
+
+    @if (infoMessage) {
+      <div class="auth-message auth-message--info" role="status">{{ infoMessage }}</div>
+    }
+    @if (errorMessage) {
+      <div class="auth-message auth-message--error" role="alert">{{ errorMessage }}</div>
+    }
+
+    <form class="auth-form" (ngSubmit)="submit()" #loginForm="ngForm">
+      <label for="login-email">Email</label>
+      <input
+        id="login-email"
+        name="email"
+        type="email"
+        [(ngModel)]="email"
+        autocomplete="email"
+        placeholder="nome@esempio.it"
+        required
+        email
+      />
+
+      <label for="login-password">Password</label>
+      <input
+        id="login-password"
+        name="password"
+        type="password"
+        [(ngModel)]="password"
+        autocomplete="current-password"
+        placeholder="La tua password"
+        required
+      />
+
+      <button type="submit" [disabled]="loginForm.invalid || loading">
+        {{ loading ? 'Accesso in corso…' : 'Accedi' }}
+      </button>
+    </form>
+
+    <p class="auth-card__switch">
+      Non hai ancora un account? <a routerLink="/register">Registrati</a>
+    </p>
+  </section>
+</main>
